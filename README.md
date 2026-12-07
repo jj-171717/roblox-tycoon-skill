@@ -1,0 +1,61 @@
+# roblox-tycoon — an agent skill for building Roblox tycoons
+
+A [Claude Code](https://claude.com/claude-code) skill (also readable by OpenCode and other agents
+that load `SKILL.md` skills) for building Roblox tycoons that are **fun**, give players **a reason
+to come back the next day**, and **earn fairly** from skins and power-ups.
+
+## What's inside
+
+| File | Contents |
+|---|---|
+| `roblox-tycoon/SKILL.md` | rules, anti-patterns, metrics targets, ship checklist, map of the references |
+| `references/architecture.md` | Rojo layout, boot pattern, server-authoritative purchases, plots + co-op, conveyors |
+| `references/saves.md` | ProfileStore template, migration, receipts-safe saving |
+| `references/economy.md` + `sim.luau` | cost/income/rebirth/offline formulas and a runnable run-1 simulator |
+| `references/feel.md` | juice numbers, next-goal UI, surprise rewards, active play, lighting/VFX |
+| `references/retention.md` | return hooks (offline, streaks, overnight timers), rebirth, collections, social, discovery |
+| `references/monetisation.md` | skins, power-ups, prices, idempotent receipts, game passes, offer placement, policy |
+| `roblox-tycoon/team.txt` | the 18 agents to install from agency-agents |
+| `references/team.md` | lanes, prompts, playtest protocol, solo workflow |
+| `references/benchmarks.md` | what leading tycoons do, from public Roblox data |
+| `references/troubleshooting.md` | common bugs and fixes |
+
+## Install
+
+The skill:
+
+```bash
+git clone https://github.com/jj-171717/roblox-tycoon-skill.git
+ln -s "$PWD/roblox-tycoon-skill/roblox-tycoon" ~/.claude/skills/roblox-tycoon
+```
+
+The team (18 agents from [agency-agents](https://github.com/msitarzewski/agency-agents), MIT):
+
+```bash
+git clone https://github.com/msitarzewski/agency-agents.git && cd agency-agents
+./scripts/install.sh --tool claude-code --agents-file ../roblox-tycoon-skill/roblox-tycoon/team.txt
+```
+
+When the skill loads, it picks the lanes a task needs and launches them in parallel (see `SKILL.md` -> "The team").
+
+Optional: add `roblox-tycoon/PROJECT.local.md` with your own project's decisions. It is
+gitignored, and the skill reads it first.
+
+Run the simulator (needs [lune](https://github.com/lune-org/lune)):
+
+```bash
+cd roblox-tycoon/references && lune run sim.luau
+```
+
+## Status
+
+The Luau snippets follow the documented Roblox and ProfileStore APIs but have **not been verified
+in Studio yet**. `SKILL.md` lists what to check. All numbers are starting targets: playtest and
+measure.
+
+Built for kids' audiences: the skill aims for compelling, not compulsive. No paid random items,
+no pressure tactics.
+
+## License
+
+MIT
