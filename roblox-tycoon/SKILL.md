@@ -110,6 +110,29 @@ git clone https://github.com/msitarzewski/agency-agents.git && cd agency-agents
 Cost guard: a full 18-lane run is expensive. Launch only the lanes the task needs; say which you
 picked and why.
 
+## Companion skills (use them when installed)
+
+Call each one with the Skill tool at the moment shown. If one is missing, skip it and say so.
+
+| Moment | Skill | What it adds |
+|---|---|---|
+| New game or big feature, before any build | `superpowers:brainstorming`, then `superpowers:writing-plans` | the idea is pinned down and the plan written before the team starts |
+| Money, saves, receipts, economy math | `superpowers:test-driven-development` | a failing test first for every risky rule |
+| A bug | `superpowers:systematic-debugging` | root cause before any fix |
+| Several independent lanes | `superpowers:dispatching-parallel-agents` | how to brief and merge parallel agents |
+| Before saying "done" | `superpowers:verification-before-completion` | proof that the check actually ran |
+| A diff is ready | `superpowers:requesting-code-review` or `ecc:code-review` | an independent review pass |
+| Planning, gates, long sessions | `ecc:plan`, `ecc:quality-gate`, `ecc:verification-loop`, `ecc:security-scan`, `ecc:save-session` / `ecc:resume-session` | plan files, quality gates, a security pass, picking work back up |
+| A game-dev question outside the roster above (AI, networking, live-ops, localization) | `game-dev-team` | routes to its `gs-*` specialists. Those agents must be installed; if they are not, use the roster above |
+| HUD, shop, menus, and the game's web or store page | `unslop:unslop` | removes the "AI look". It is built for web UI: run it fully on web pages, and apply its rules to Roblox UI (below) |
+
+**Unslop rules for Roblox UI** (from `unslop:unslop`; keep its credit: Damir Sokolovsky, CC BY 4.0):
+- One bright element per screen (the price, the next goal or the hero item). Everything else is quiet.
+- No glow, gradient or stroke on every frame; no emoji labels; no "NEW ✨" badges everywhere.
+- One spacing scale (for example 4/8/12/16/24 px) and one corner radius across all frames.
+- Plain, short copy: "Buy Candy Factory — $1,200", not "🔥 UNLOCK EPIC FACTORY NOW!! 🔥".
+- Two fonts at most; numbers in a tabular or monospace style so counters don't jump.
+
 ## Metrics targets (Creator Dashboard -> Analytics)
 
 | Band | D1 | D7 | Verdict |
