@@ -133,12 +133,13 @@ When this skill loads and [graphify](https://github.com/Graphify-Labs/graphify) 
 code graph of the game project up to date, then use it before reading files:
 
 ```bash
-# 1. on every activation: build if missing, refresh if any code is newer (code only, no LLM, free)
-if [ ! -f graphify-out/graph.json ] || [ -n "$(find . -path ./graphify-out -prune -o \( -name '*.luau' -o -name '*.lua' \) -newer graphify-out/graph.json -print -quit)" ]; then
-  graphify update .
+# Only in a Roblox project root (has default.project.json), never in ~ or a downloads folder.
+# If the game lives elsewhere, cd into it first.
+if [ -f default.project.json ] && command -v graphify >/dev/null; then
+  graphify update .   # every activation: incremental, code only, no LLM, ~1 s; also drops deleted files
+  # once per project, only if the project is its own git repo: refresh after commit/merge/checkout
+  [ "$(git rev-parse --show-toplevel 2>/dev/null)" = "$PWD" ] && graphify hook install
 fi
-# 2. once per project, only if the project is its own git repo: refresh after every commit/merge/checkout
-[ "$(git rev-parse --show-toplevel 2>/dev/null)" = "$PWD" ] && graphify hook install
 ```
 
 - Answer "where is X / what calls Y / what breaks if I change Z" with `graphify query "<question>"`
