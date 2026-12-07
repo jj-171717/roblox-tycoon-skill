@@ -1,0 +1,13 @@
+{
+  "name": "roblox-tycoon-skill",
+  "owner": { "name": "jj-171717" },
+  "plugins": [
+    {
+      "name": "roblox-tycoon",
+      "source": "./",
+      "description": "Build, review and tune Roblox tycoon games: economy, saves, co-op, retention, monetisation, agent team.",
+      "strict": false,
+      "skills": ["./roblox-tycoon"]
+    }
+  ]
+}

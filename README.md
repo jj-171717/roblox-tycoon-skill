@@ -22,6 +22,14 @@ to come back the next day**, and **earn fairly** from skins and power-ups.
 
 ## Install
 
+In any Claude Code chat:
+
+```
+/plugin install roblox-tycoon --marketplace jj-171717/roblox-tycoon-skill
+```
+
+Or copy the folder by hand:
+
 The skill:
 
 ```bash
