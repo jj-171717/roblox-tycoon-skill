@@ -110,6 +110,28 @@ git clone https://github.com/msitarzewski/agency-agents.git && cd agency-agents
 Cost guard: a full 18-lane run is expensive. Launch only the lanes the task needs; say which you
 picked and why.
 
+## Project graph (automatic, via graphify)
+
+When this skill loads and [graphify](https://github.com/Graphify-Labs/graphify) is installed, keep a
+code graph of the game project up to date, then use it before reading files:
+
+```bash
+# 1. on every activation: build if missing, refresh if any code is newer (code only, no LLM, free)
+if [ ! -f graphify-out/graph.json ] || [ -n "$(find . -path ./graphify-out -prune -o \( -name '*.luau' -o -name '*.lua' \) -newer graphify-out/graph.json -print -quit)" ]; then
+  graphify update .
+fi
+# 2. once per project, only if the project is its own git repo: refresh after every commit/merge/checkout
+[ "$(git rev-parse --show-toplevel 2>/dev/null)" = "$PWD" ] && graphify hook install
+```
+
+- Answer "where is X / what calls Y / what breaks if I change Z" with `graphify query "<question>"`
+  (or `graphify explain` / `graphify path`) first, and read files only for what the graph missed.
+- Give each agent in the team the relevant `graphify query` output instead of whole files.
+- The full `/graphify` run (docs, design notes, images) uses the model and costs tokens: run it only
+  when the user asks, or when `graphify check-update .` says semantic re-extraction is pending.
+- Never install the hook in a home-folder repo or a monorepo root: every commit there would rebuild a
+  huge tree.
+
 ## Companion skills (use them when installed)
 
 Call each one with the Skill tool at the moment shown. If one is missing, skip it and say so.
