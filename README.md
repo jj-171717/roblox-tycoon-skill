@@ -49,7 +49,7 @@ cd roblox-tycoon/references && lune run sim.luau
 
 ## Companion skills
 
-The skill calls these when they are installed, and skips them when not: [superpowers](https://github.com/obra/superpowers) (brainstorming, plans, TDD, debugging, verification), ECC (Everything Claude Code), `game-dev-team`, and [unslop](https://heydamir.design/unslop) by Damir Sokolovsky (CC BY 4.0) for UI polish. See `SKILL.md` -> "Companion skills".
+The skill calls these when they are installed, and skips them when not: [superpowers](https://github.com/obra/superpowers) (brainstorming, plans, TDD, debugging, verification), ECC (Everything Claude Code), `game-dev-team`, [ruflo](https://github.com/ruvnet/ruflo) (optional swarm runner and memory for the team), and [unslop](https://heydamir.design/unslop) by Damir Sokolovsky (CC BY 4.0) for UI polish. See `SKILL.md` -> "Companion skills".
 
 ## Status
 

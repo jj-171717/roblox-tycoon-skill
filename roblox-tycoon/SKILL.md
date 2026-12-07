@@ -110,6 +110,23 @@ git clone https://github.com/msitarzewski/agency-agents.git && cd agency-agents
 Cost guard: a full 18-lane run is expensive. Launch only the lanes the task needs; say which you
 picked and why.
 
+### Optional: run the team on ruflo
+
+[ruflo](https://github.com/ruvnet/ruflo) (MIT) is an agent harness with swarms, shared memory, hooks
+and an MCP server. Use it when its tools are present in the session (its MCP server registers as
+`claude-flow`/`ruflo`):
+- **When:** a new-game kickoff or any run with many lanes, and to keep decisions in memory across
+  sessions.
+- **How:** start one ruflo swarm with the lanes picked in step 2. Same lane rows, same file
+  ownership, same Verify gate. Store each lane's decisions in ruflo memory so later sessions read
+  them instead of redoing them.
+- **One orchestrator at a time:** run a lane either in the ruflo swarm or as an Agent call, never
+  both.
+- **Not installed?** Use the Agent-tool team above. Never install ruflo yourself. It is the user's
+  choice: `npx ruflo@latest init` in the game project adds agents, hooks, memory and the MCP server
+  (restart Claude Code after). Its plugins and mods run with the account's permissions, so review
+  them first.
+
 ## Project graph (automatic, via graphify)
 
 When this skill loads and [graphify](https://github.com/Graphify-Labs/graphify) is installed, keep a
