@@ -1,1 +1,3 @@
 *.local.md
+graphify-out/
+chat/

@@ -58,6 +58,9 @@ Naming (Rojo): `X.server.luau` = Script, `X.client.luau` = LocalScript, `X.luau`
 
 ## 2. Server-authoritative purchase pattern
 
+See also `economy.md` for the Config prices this reads, and `feel.md` for the purchase juice it fires.
+
+
 Client sends **intent only** (`"buy", buttonId`). Server owns price, cash, ownership, position.
 
 ```lua

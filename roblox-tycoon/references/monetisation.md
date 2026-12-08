@@ -21,6 +21,9 @@
 - Show what the pass does with a number ("x2 = $480/s instead of $240/s").
 
 ### 8.3 Idempotent receipt handling
+
+See also `saves.md` §5: the `purchases` / `purchaseOrder` fields live in the save, and the save must be session-locked.
+
 ```lua
 local MarketplaceService = game:GetService("MarketplaceService")
 local PRODUCTS = { [111] = function(player, data) data.cash += Economy.packValue(player, "S") end }

@@ -24,6 +24,11 @@ Most tycoon players are under 13. Build hooks that respect them:
 - No: paid random items (loot boxes), countdown pressure on paid offers, pay-to-progress walls,
   rewards for off-platform actions. These break Roblox policy (`references/monetisation.md` §8)
   and parents' trust.
+- If the user asks for a paid random item (mystery box, gacha, crate for Robux): do not design it and
+  do not offer to build it later. Say why in one line, then give the same price as a see-before-you-buy
+  item (the player sees exactly what they get).
+- No paid offer that rotates daily, is sold as "today only", or is framed as a gamble. Free rotating
+  rewards are fine; paid ones are pressure.
 
 ## Non-negotiable rules
 

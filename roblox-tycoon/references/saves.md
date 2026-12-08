@@ -2,6 +2,9 @@
 
 ## 5. Data persistence (ProfileStore)
 
+See also `monetisation.md` §8.3: dev product receipts write `purchases` here and return Granted only after this save.
+
+
 ```lua
 -- src/server/SaveService.luau
 local Players = game:GetService("Players")
