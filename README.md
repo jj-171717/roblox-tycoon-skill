@@ -84,6 +84,18 @@ MIT
 
 - `evals/`: 6 cases (receipts, remote security, first-minutes economy, fair monetisation, low D1,
   rebirth), each run with and without the skill: `claude plugin eval . --no-publish`.
+
+  Last run (2026-12-08, 2 runs per case, clean clone):
+
+  | Case | With skill | Without |
+  |---|---|---|
+  | dev-product-receipt | 1.00 | 1.00 |
+  | purchase-remote | 1.00 | 0.00 |
+  | first-minutes-economy | 1.00 | 0.00 |
+  | rebirth | 1.00 | 0.50 |
+  | fair-monetisation | 0.50 | 0.00 |
+  | low-d1 | 0.50 | 0.50 |
+  | **Mean** | **0.83** | **0.33** |
 - CI on every push: plugin validation, selene + stylua, and `lune run references/sim.luau`, which
   fails if any run-1 wait is over target.
 
