@@ -2,7 +2,11 @@
 
 ## 1.2.0 — 2026-12-08
 - Five-prompt build: a new game ships in 5 user messages or fewer, with at most 3 rounds of
-  interview questions (none when the idea is already described). Two new evals test it.
+  interview questions (none when the idea is already described), one choice per question. Two new
+  evals test it.
+- Build turn says how code reaches Studio (Rojo, Studio MCP, or paste-ready).
+- No Robux pass that grants random rolls; no weekly-rotating paid offers.
+- Low D1: measure the funnel first, fix that step before adding content.
 
 ## 1.1.0 — 2026-12-08
 - New `references/luau.md`: strict types, deprecated APIs and replacements, remote checks, hot

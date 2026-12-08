@@ -32,12 +32,17 @@ questions; if the first message already describes the idea, ask nothing and buil
 Ask only what changes the game, in this order, skipping what the idea already says:
 1. **Theme:** what does the player build or run? (candy factory, space port, pet shop)
 2. **Hook:** the one thing that makes it different (co-op, pets, weather, vehicles, a boss).
-3. **Look and extras:** cartoon or realistic (`references/feel.md` §4.8), and which fair extras (skins, 2x cash pass, speed boost).
+3. **Look:** cartoon or realistic (`references/feel.md` §4.8).
 
-Never ask about prices, numbers, code, saves or folder layout. Decide those from the references.
+Each question is one single choice; never pack two questions into one. Pick the paid extras yourself
+(fair ones from `references/monetisation.md`) and list them in the build report so the user can change them.
+
+Never ask about prices, numbers, paid extras, code, saves or folder layout. Decide those from the references.
 
 **The build turn** (no check-ins; never spend a user message on "shall I continue?"):
 1. Start from the project template if `PROJECT.local.md` names one, else `references/architecture.md`.
+   Get code into the game the way the project already does: Rojo files if `default.project.json`
+   exists, else the Roblox Studio MCP tools if connected, else paste-ready scripts with where each goes.
 2. Config with the full unlock tree (20–30 stations) priced from `references/economy.md`; run
    `references/sim.luau` and retune until it passes.
 3. Server services, remotes, saves and receipts that follow the non-negotiable rules below.
@@ -56,8 +61,10 @@ Most tycoon players are under 13. Build hooks that respect them:
 - If the user asks for a paid random item (mystery box, gacha, crate for Robux): do not design it and
   do not offer to build it later. Say why in one line, then give the same price as a see-before-you-buy
   item (the player sees exactly what they get).
-- No paid offer that rotates daily, is sold as "today only", or is framed as a gamble. Free rotating
-  rewards are fine; paid ones are pressure.
+- No paid offer that rotates (daily or weekly), is sold as "today only", or is framed as a gamble. Free
+  rotating rewards are fine; paid ones are pressure.
+- Robux never buys a random roll, even indirectly: no pass or product that grants free crates, spins
+  or rerolls. Random rewards stay earned with in-game cash or play time.
 
 ## Non-negotiable rules
 
@@ -192,9 +199,11 @@ Call each one with the Skill tool at the moment shown. If one is missing, skip i
 | Good (P75) | ≥ 13.5 % | ≥ 2.8 % | Scale content and updates |
 | Hit (P90) | ≥ 18.2 % | ≥ 5.2 % | Chart candidate |
 
-When a number is low, look here first:
+When a number is low, **measure before you build**: funnel events (`references/retention.md` §11) show
+the exact step where players leave. Fix that step before adding any content. Then look here:
 - **D1 low:** the first 10 minutes (funnel step drop, longest wait, the first reveal moment) and
-  the end-of-session teaser.
+  a reason to come back tomorrow (end-of-session teaser, offline earnings, streak). More content
+  rarely fixes D1.
 - **D7 low:** return hooks (streak, offline, weekly event) and the rebirth payoff.
 - **Session length short:** dead time between purchases, and nothing to do while waiting.
 - **Conversion low:** where the offers appear, not what they cost. Offer at the moment of need.
