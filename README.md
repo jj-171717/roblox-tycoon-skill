@@ -1,5 +1,7 @@
 # roblox-tycoon — an agent skill for building Roblox tycoons
 
+[![check](https://github.com/jj-171717/roblox-tycoon-skill/actions/workflows/check.yml/badge.svg)](https://github.com/jj-171717/roblox-tycoon-skill/actions/workflows/check.yml)
+
 A [Claude Code](https://claude.com/claude-code) skill (also readable by OpenCode and other agents
 that load `SKILL.md` skills) for building Roblox tycoons that are **fun**, give players **a reason
 to come back the next day**, and **earn fairly** from skins and power-ups.
@@ -22,11 +24,17 @@ to come back the next day**, and **earn fairly** from skins and power-ups.
 
 ## Install
 
-In any Claude Code chat:
+In a terminal:
 
+```bash
+claude plugin marketplace add jj-171717/roblox-tycoon-skill
+claude plugin install roblox-tycoon@roblox-tycoon-skill
 ```
-/plugin install roblox-tycoon --marketplace jj-171717/roblox-tycoon-skill
-```
+
+Or in Claude Code, open `/plugin`, add the marketplace `jj-171717/roblox-tycoon-skill` and install
+`roblox-tycoon`. Then start a new chat and type `/roblox-tycoon` (shown as
+`/roblox-tycoon:roblox-tycoon` when installed as a plugin), or just ask for tycoon work.
+The skill works alone: the agent team and companion tools below are optional.
 
 Or copy the folder by hand:
 
@@ -71,3 +79,17 @@ no pressure tactics.
 ## License
 
 MIT
+
+## Tests
+
+- `evals/`: 6 cases (receipts, remote security, first-minutes economy, fair monetisation, low D1,
+  rebirth), each run with and without the skill: `claude plugin eval . --no-publish`.
+- CI on every push: plugin validation, selene + stylua, and `lune run references/sim.luau`, which
+  fails if any run-1 wait is over target.
+
+## Known limits
+
+- The Luau snippets follow the documented Roblox and ProfileStore APIs but are not yet verified in
+  Studio (see "Verification status" in `SKILL.md`).
+- Benchmarks come from public Roblox data; your own analytics replace them.
+- Not yet proven on a live game with many players.

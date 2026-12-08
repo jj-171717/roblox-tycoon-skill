@@ -46,7 +46,8 @@ end
 
 -- self-check: one station, 10 income/s after the first buy, second costs 100 -> 10 s wait
 do
-	local steps, total = run({ { name = "a", price = 10, incomePerSec = 10 }, { name = "b", price = 100, incomePerSec = 1 } }, 10, 1)
+	local steps, total =
+		run({ { name = "a", price = 10, incomePerSec = 10 }, { name = "b", price = 100, incomePerSec = 1 } }, 10, 1)
 	assert(math.abs(steps[2].wait - 10) < 1e-9 and math.abs(total - 10) < 1e-9, "sim self-check failed")
 end
 
@@ -59,5 +60,17 @@ for _, s in steps do
 	print(string.format("%-16s %6s %6s%s", s.name, fmt(s.wait), fmt(s.at), flag))
 end
 local _, rebuild = run(CONFIG.stations, CONFIG.STARTING_CASH, CONFIG.REBIRTH_MULT)
-print(string.format("\nrun 1: %s   longest wait: %s   rebuild after rebirth (x%.2f): %s",
-	fmt(total), fmt(worst), CONFIG.REBIRTH_MULT, fmt(rebuild)))
+print(
+	string.format(
+		"\nrun 1: %s   longest wait: %s   rebuild after rebirth (x%.2f): %s",
+		fmt(total),
+		fmt(worst),
+		CONFIG.REBIRTH_MULT,
+		fmt(rebuild)
+	)
+)
+
+-- CI gate: a wait over target fails the run
+if worst > CONFIG.TARGET_MAX_WAIT then
+	require("@lune/process").exit(1)
+end

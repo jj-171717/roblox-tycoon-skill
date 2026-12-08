@@ -1,0 +1,22 @@
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Validate plugin
+        run: npx -y @anthropic-ai/claude-code plugin validate .
+      - name: Install Luau tools
+        run: |
+          curl -sSL https://github.com/JohnnyMorganz/StyLua/releases/download/v2.1.0/stylua-linux-x86_64.zip -o s.zip && unzip -q s.zip && sudo mv stylua /usr/local/bin/
+          curl -sSL https://github.com/Kampfkarren/selene/releases/download/0.29.0/selene-0.29.0-linux.zip -o se.zip && unzip -q se.zip && chmod +x selene && sudo mv selene /usr/local/bin/
+          curl -sSL https://github.com/lune-org/lune/releases/download/v0.9.4/lune-0.9.4-linux-x86_64.zip -o l.zip && unzip -q l.zip && chmod +x lune && sudo mv lune /usr/local/bin/
+      - name: Lint and format
+        run: |
+          selene roblox-tycoon/references/sim.luau
+          stylua --check roblox-tycoon/references/sim.luau
+      - name: Economy sim (fails if any run-1 wait is over target)
+        run: lune run roblox-tycoon/references/sim.luau

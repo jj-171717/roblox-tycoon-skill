@@ -1,0 +1,11 @@
+{
+  "name": "roblox-tycoon",
+  "version": "1.0.0",
+  "description": "Build, review and tune Roblox tycoon games that are fun, bring players back, and earn fairly from skins and power-ups.",
+  "author": { "name": "jj-171717", "url": "https://github.com/jj-171717" },
+  "homepage": "https://github.com/jj-171717/roblox-tycoon-skill",
+  "repository": "https://github.com/jj-171717/roblox-tycoon-skill",
+  "license": "MIT",
+  "keywords": ["roblox", "luau", "tycoon", "game-design", "rojo"],
+  "skills": ["./roblox-tycoon"]
+}

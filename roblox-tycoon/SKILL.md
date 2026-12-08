@@ -1,6 +1,6 @@
 ---
 name: roblox-tycoon
-description: Build, review, reskin or tune Roblox tycoon games (plot tycoons, 2 player tycoons, idle/simulator tycoons) that are fun, bring players back the next day, and earn from skins and power-ups. Covers Rojo layout, server-authoritative purchases, economy math with a runnable simulator, ProfileStore saves, conveyors, plot claim and co-op, game feel, return hooks, rebirth, monetisation, a ship checklist and an agent team. Use for any tycoon design, build, code review, economy, retention or monetisation task.
+description: Build, review, reskin or tune Roblox tycoon games that are fun, bring players back the next day, and earn fairly from skins and power-ups. Use for any tycoon design, build, code review, economy, saves, retention or monetisation task.
 ---
 
 # Roblox Tycoon
@@ -62,9 +62,9 @@ Most tycoon players are under 13. Build hooks that respect them:
 | What top tycoons actually do (with sources) | `references/benchmarks.md` (§18, §19) |
 | Common bugs and fixes | `references/troubleshooting.md` (§20) |
 
-## The team (ready on activation)
+## Optional: the agent team
 
-The agents come from [agency-agents](https://github.com/msitarzewski/agency-agents) (MIT), game-dev
+The skill works alone. For multi-lane work (a new game, a big feature, a full review), a team helps. The agents come from [agency-agents](https://github.com/msitarzewski/agency-agents) (MIT), game-dev
 and engineering divisions. Install them once with `team.txt`:
 
 ```bash
@@ -112,43 +112,17 @@ picked and why.
 
 ### Optional: run the team on ruflo
 
-[ruflo](https://github.com/ruvnet/ruflo) (MIT) is an agent harness with swarms, shared memory, hooks
-and an MCP server. Use it when its tools are present in the session (its MCP server registers as
-`claude-flow`/`ruflo`):
-- **When:** a new-game kickoff or any run with many lanes, and to keep decisions in memory across
-  sessions.
-- **How:** start one ruflo swarm with the lanes picked in step 2. Same lane rows, same file
-  ownership, same Verify gate. Store each lane's decisions in ruflo memory so later sessions read
-  them instead of redoing them.
-- **One orchestrator at a time:** run a lane either in the ruflo swarm or as an Agent call, never
-  both.
-- **Not installed?** Use the Agent-tool team above. Never install ruflo yourself. It is the user's
-  choice: `npx ruflo@latest init` in the game project adds agents, hooks, memory and the MCP server
-  (restart Claude Code after). Its plugins and mods run with the account's permissions, so review
-  them first.
+If [ruflo](https://github.com/ruvnet/ruflo) tools are already in the session, you may run the picked
+lanes as one ruflo swarm (same lanes, file ownership and Verify gate) and store decisions in its
+memory. Run each lane in ruflo or as an Agent call, never both. Never install ruflo yourself.
 
-## Project graph (automatic, via graphify)
+## Optional: project graph (graphify)
 
-When this skill loads and [graphify](https://github.com/Graphify-Labs/graphify) is installed, keep a
-code graph of the game project up to date, then use it before reading files:
-
-```bash
-# Only in a Roblox project root (has default.project.json), never in ~ or a downloads folder.
-# If the game lives elsewhere, cd into it first.
-if [ -f default.project.json ] && command -v graphify >/dev/null; then
-  graphify update .   # every activation: incremental, code only, no LLM, ~1 s; also drops deleted files
-  # once per project, only if the project is its own git repo: refresh after commit/merge/checkout
-  [ "$(git rev-parse --show-toplevel 2>/dev/null)" = "$PWD" ] && graphify hook install
-fi
-```
-
-- Answer "where is X / what calls Y / what breaks if I change Z" with `graphify query "<question>"`
-  (or `graphify explain` / `graphify path`) first, and read files only for what the graph missed.
-- Give each agent in the team the relevant `graphify query` output instead of whole files.
-- The full `/graphify` run (docs, design notes, images) uses the model and costs tokens: run it only
-  when the user asks, or when `graphify check-update .` says semantic re-extraction is pending.
-- Never install the hook in a home-folder repo or a monorepo root: every commit there would rebuild a
-  huge tree.
+If the game project already has `graphify-out/graph.json`, answer "where is X / what calls Y / what
+breaks if I change Z" with `graphify query "<question>"` first and read files only for what it
+missed; give agents the query output instead of whole files. If the graph is stale, `graphify update .`
+(code only, no model, about a second) refreshes it. Do not build a graph or install git hooks unless
+the user asks.
 
 ## Companion skills (use them when installed)
 
@@ -189,7 +163,7 @@ When a number is low, look here first:
 - **Session length short:** dead time between purchases, and nothing to do while waiting.
 - **Conversion low:** where the offers appear, not what they cost. Offer at the moment of need.
 
-## 9. Ship checklist
+## Ship checklist
 
 1. Every remote validates type, rate, ownership and distance. No client-trusted numbers.
 2. Join, leave, rejoin, fast server hop and shutdown: data survives.
