@@ -93,9 +93,9 @@ MIT
   | purchase-remote | 1.00 | 0.00 |
   | first-minutes-economy | 1.00 | 0.00 |
   | rebirth | 1.00 | 0.50 |
-  | fair-monetisation | 0.50 | 0.00 |
+  | fair-monetisation | 0.75 | 0.00 |
   | low-d1 | 0.50 | 0.50 |
-  | **Mean** | **0.83** | **0.33** |
+  | **Mean** | **0.88** | **0.33** |
 - CI on every push: plugin validation, selene + stylua, and `lune run references/sim.luau`, which
   fails if any run-1 wait is over target.
 
