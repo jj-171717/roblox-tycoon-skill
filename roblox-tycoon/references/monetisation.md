@@ -39,25 +39,29 @@ local function savedNow(profile): boolean
 	return saved
 end
 
+local NOT_YET = Enum.ProductPurchaseDecision.NotProcessedYet
+
 local function decide(profile)
-	return savedNow(profile) and Enum.ProductPurchaseDecision.PurchaseGranted
-		or Enum.ProductPurchaseDecision.NotProcessedYet
+	return savedNow(profile) and Enum.ProductPurchaseDecision.PurchaseGranted or NOT_YET
+end
+
+-- Grant once and remember the PurchaseId (bounded to the last 100). False = not granted.
+local function grantOnce(receipt, player, data): boolean
+	local grant = PRODUCTS[receipt.ProductId]
+	if not grant or not pcall(grant, player, data) then return false end
+	data.purchases[receipt.PurchaseId] = true
+	table.insert(data.purchaseOrder, receipt.PurchaseId)
+	if #data.purchaseOrder > 100 then data.purchases[table.remove(data.purchaseOrder, 1)] = nil end
+	return true
 end
 
 MarketplaceService.ProcessReceipt = function(receipt)
 	local player = Players:GetPlayerByUserId(receipt.PlayerId)
 	local profile = player and Save.profile(player)
-	if not profile or not profile:IsActive() then return Enum.ProductPurchaseDecision.NotProcessedYet end
-	local data = profile.Data
+	if not profile or not profile:IsActive() then return NOT_YET end
 	-- already granted in memory (maybe not yet on disk): only the save is retried, never the grant
-	if data.purchases[receipt.PurchaseId] then return decide(profile) end
-	local grant = PRODUCTS[receipt.ProductId]
-	if not grant then return Enum.ProductPurchaseDecision.NotProcessedYet end
-	local ok = pcall(grant, player, data)
-	if not ok then return Enum.ProductPurchaseDecision.NotProcessedYet end
-	data.purchases[receipt.PurchaseId] = true
-	table.insert(data.purchaseOrder, receipt.PurchaseId)
-	if #data.purchaseOrder > 100 then data.purchases[table.remove(data.purchaseOrder, 1)] = nil end
+	if profile.Data.purchases[receipt.PurchaseId] then return decide(profile) end
+	if not grantOnce(receipt, player, profile.Data) then return NOT_YET end
 	return decide(profile)
 end
 ```
@@ -66,8 +70,9 @@ Exactly one `ProcessReceipt` assignment in the whole game.
 ### 8.4 Game pass validation
 ```lua
 local owned: { [Player]: { [number]: boolean } } = {}
+local function cacheOf(player) owned[player] = owned[player] or {}; return owned[player] end
 local function hasPass(player, passId)
-	local cache = owned[player] or {}; owned[player] = cache
+	local cache = cacheOf(player)
 	if cache[passId] == nil then
 		local ok, res = pcall(MarketplaceService.UserOwnsGamePassAsync, MarketplaceService, player.UserId, passId)
 		if not ok then return false end           -- don't cache failures
@@ -77,8 +82,7 @@ local function hasPass(player, passId)
 end
 MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player, passId, bought)
 	if not bought then return end
-	owned[player] = owned[player] or {}
-	owned[player][passId] = true
+	cacheOf(player)[passId] = true
 	applyPass(player, passId)
 end)
 Players.PlayerRemoving:Connect(function(p) owned[p] = nil end)

@@ -82,38 +82,42 @@ local function refuse(player: Player, text: string)
 	return false
 end
 
-function PurchaseService.buy(player: Player, itemId: unknown): boolean
-	-- 1. type + existence (trust boundary)
-	if type(itemId) ~= "string" then return false end
-	local item = Config.Items[itemId]
-	if not item then return false end
-	-- 2. rate limit
+-- 1-2. type, existence and rate limit (trust boundary). Returns the Config item or nil.
+local function checkRequest(player: Player, itemId: unknown)
+	if type(itemId) ~= "string" or not Config.Items[itemId] then return nil end
 	local now = os.clock()
-	if (lastBuy[player] or 0) + COOLDOWN > now then return false end
+	if (lastBuy[player] or 0) + COOLDOWN > now then return nil end
 	lastBuy[player] = now
-	-- 3. session + plot ownership
-	local data = Save.get(player)
-	local plot = Plot.plotOf(player)
-	if not data or not plot then return false end
-	if Plot.hostOf(plot) ~= player then return refuse(player, "Only the host can build") end
-	-- 4. already owned
+	return Config.Items[itemId]
+end
+
+-- 4-5. not owned yet, and every prerequisite owned
+local function checkUnlock(player: Player, data, itemId: string, item): boolean
 	if data.owned[itemId] then return false end
-	-- 5. prerequisites
 	for _, req in item.requires or {} do
 		if not data.owned[req] then return refuse(player, "Unlock the previous item first") end
 	end
-	-- 6. distance to this plot's pad
+	return true
+end
+
+-- 6. standing near this plot's pad
+local function inReach(player: Player, plot: Model, itemId: string): boolean
 	local char = player.Character
 	local root = char and char:FindFirstChild("HumanoidRootPart") :: BasePart?
 	local pad = plot:FindFirstChild(itemId, true) :: BasePart?
-	if not root or not pad or (root.Position - pad.Position).Magnitude > MAX_BUY_DISTANCE then
-		return refuse(player, "Too far away")
-	end
-	-- 7. affordability (price from Config, never from client)
-	local cost = item.cost * Config.PRICE_SCALE
+	return root ~= nil and pad ~= nil and (root.Position - pad.Position).Magnitude <= MAX_BUY_DISTANCE
+end
+
+function PurchaseService.buy(player: Player, itemId: unknown): boolean
+	local item = checkRequest(player, itemId)
+	local data, plot = Save.get(player), Plot.plotOf(player) -- 3. session + plot
+	if not item or not data or not plot then return false end
+	if Plot.hostOf(plot) ~= player then return refuse(player, "Only the host can build") end
+	if not checkUnlock(player, data, itemId, item) then return false end
+	if not inReach(player, plot, itemId) then return refuse(player, "Too far away") end
+	local cost = item.cost * Config.PRICE_SCALE -- 7. price from Config, never from client
 	if data.cash < cost then return refuse(player, "Not enough cash") end
-	-- 8. commit atomically, then side effects
-	data.cash -= cost
+	data.cash -= cost -- 8. commit atomically, then side effects
 	data.owned[itemId] = true
 	Plot.reveal(plot, itemId)
 	Remotes.StateChanged:FireClient(player, { cash = data.cash, owned = itemId })
@@ -140,14 +144,8 @@ Drops are unanchored parts; each gets a `LinearVelocity` in Line mode along the 
 
 ```lua
 -- server: spawn a drop on a plot's dropper
-local function spawnDrop(dropper: BasePart, belt: BasePart, value: number)
-	local drop = Instance.new("Part")
-	drop.Size = Vector3.new(1, 1, 1)
-	drop.CFrame = dropper.CFrame * CFrame.new(0, -1.5, 0)
-	drop.CanCollide = true
-	drop.CollisionGroup = "Drops"          -- drops don't collide with players
-	drop:SetAttribute("Value", value)
-
+-- push a drop along the belt with LinearVelocity in Line mode
+local function attachMover(drop: BasePart, belt: BasePart)
 	local att = Instance.new("Attachment"); att.Parent = drop
 	local lv = Instance.new("LinearVelocity")
 	lv.Attachment0 = att
@@ -157,7 +155,16 @@ local function spawnDrop(dropper: BasePart, belt: BasePart, value: number)
 	lv.LineVelocity = 8                    -- studs/s
 	lv.MaxForce = 2000
 	lv.Parent = drop
+end
 
+local function spawnDrop(dropper: BasePart, belt: BasePart, value: number)
+	local drop = Instance.new("Part")
+	drop.Size = Vector3.new(1, 1, 1)
+	drop.CFrame = dropper.CFrame * CFrame.new(0, -1.5, 0)
+	drop.CanCollide = true
+	drop.CollisionGroup = "Drops"          -- drops don't collide with players
+	drop:SetAttribute("Value", value)
+	attachMover(drop, belt)
 	drop.Parent = workspace.Drops
 	drop:SetNetworkOwner(nil)              -- server owns: no exploit teleporting drops
 	game:GetService("Debris"):AddItem(drop, 20)

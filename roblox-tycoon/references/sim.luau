@@ -22,18 +22,22 @@ local CONFIG = {
 type Station = { name: string, price: number, incomePerSec: number }
 type Step = { name: string, wait: number, at: number }
 
+-- seconds of income needed before a station is affordable (0 if already)
+local function waitFor(s: Station, cash: number, income: number): number
+	if cash >= s.price then
+		return 0
+	end
+	assert(income > 0, "cannot afford " .. s.name .. " with zero income: raise STARTING_CASH")
+	return (s.price - cash) / income
+end
+
 local function run(stations: { Station }, startCash: number, mult: number): ({ Step }, number)
 	local cash, income, t = startCash, 0, 0
 	local steps: { Step } = {}
 	for _, s in stations do
-		local wait = 0
-		if cash < s.price then
-			assert(income > 0, "cannot afford " .. s.name .. " with zero income: raise STARTING_CASH")
-			wait = (s.price - cash) / income
-			cash += income * wait
-			t += wait
-		end
-		cash -= s.price
+		local wait = waitFor(s, cash, income)
+		cash += income * wait - s.price
+		t += wait
 		income += s.incomePerSec * mult
 		table.insert(steps, { name = s.name, wait = wait, at = t })
 	end
