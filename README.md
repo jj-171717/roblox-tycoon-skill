@@ -83,8 +83,8 @@ MIT
 
 ## Tests
 
-- `evals/`: 8 cases (receipts, remote security, first-minutes economy, fair monetisation, low D1,
-  rebirth, strict Luau, realistic look), each run with and without the skill: `claude plugin eval . --no-publish`.
+- `evals/`: 10 cases (receipts, remote security, first-minutes economy, fair monetisation, low D1,
+  rebirth, strict Luau, realistic look, five-prompt build vague and detailed), each run with and without the skill: `claude plugin eval . --no-publish`.
 
   Last run (2026-12-08, 2 runs per case, clean clone):
 

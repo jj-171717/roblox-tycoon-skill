@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 — 2026-12-08
+- Five-prompt build: a new game ships in 5 user messages or fewer, with at most 3 rounds of
+  interview questions (none when the idea is already described). Two new evals test it.
+
 ## 1.1.0 — 2026-12-08
 - New `references/luau.md`: strict types, deprecated APIs and replacements, remote checks, hot
   paths, module shape. API facts checked against the Roblox docs.

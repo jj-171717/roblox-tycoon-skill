@@ -17,6 +17,35 @@ game APIs; see `references/benchmarks.md`) plus standard Roblox practice. Every 
 **Project override:** if `PROJECT.local.md` exists next to this file, read it first. It holds your
 project's decided numbers and rules, and those win over this file.
 
+## Five-prompt build (new game)
+
+A user gets a finished, playable tycoon in **5 messages or fewer**. At most 3 of them answer your
+questions; if the first message already describes the idea, ask nothing and build.
+
+| User message | You do |
+|---|---|
+| 1. The idea | If it names the theme, what the player builds and the hook (or says "you pick"), build now. Otherwise ask round 1. |
+| 2–4. Answers (only if needed) | Each round is one message with 1–3 questions. Every question has 2–4 short choices and a recommended default. Stop asking the moment you can build. "Go" or "you pick" means take the defaults and build. |
+| Next. Build turn | Build the whole game in one turn (below). |
+| Last. Feedback | Fix everything asked in one turn. |
+
+Ask only what changes the game, in this order, skipping what the idea already says:
+1. **Theme:** what does the player build or run? (candy factory, space port, pet shop)
+2. **Hook:** the one thing that makes it different (co-op, pets, weather, vehicles, a boss).
+3. **Look and extras:** cartoon or realistic (`references/feel.md` §4.8), and which fair extras (skins, 2x cash pass, speed boost).
+
+Never ask about prices, numbers, code, saves or folder layout. Decide those from the references.
+
+**The build turn** (no check-ins; never spend a user message on "shall I continue?"):
+1. Start from the project template if `PROJECT.local.md` names one, else `references/architecture.md`.
+2. Config with the full unlock tree (20–30 stations) priced from `references/economy.md`; run
+   `references/sim.luau` and retune until it passes.
+3. Server services, remotes, saves and receipts that follow the non-negotiable rules below.
+4. Plot dressing, lighting (`references/feel.md` §4), HUD with next goal, first-10-seconds guide, sounds.
+5. 2–4 fair extras (`references/monetisation.md`), placed at moments of need.
+6. Run the checks (selene, stylua, luau-lsp, sim). End with what was built, how to playtest it in
+   Studio, what still needs a Studio test, and one question: "What should change?"
+
 ## Compelling, not compulsive
 
 Most tycoon players are under 13. Build hooks that respect them:
@@ -137,7 +166,7 @@ Call each one with the Skill tool at the moment shown. If one is missing, skip i
 
 | Moment | Skill | What it adds |
 |---|---|---|
-| New game or big feature, before any build | `superpowers:brainstorming`, then `superpowers:writing-plans` | the idea is pinned down and the plan written before the team starts |
+| Big feature, before any build (a new game uses the five-prompt build instead) | `superpowers:brainstorming`, then `superpowers:writing-plans` | the idea is pinned down and the plan written before the team starts |
 | Money, saves, receipts, economy math | `superpowers:test-driven-development` | a failing test first for every risky rule |
 | A bug | `superpowers:systematic-debugging` | root cause before any fix |
 | Several independent lanes | `superpowers:dispatching-parallel-agents` | how to brief and merge parallel agents |
