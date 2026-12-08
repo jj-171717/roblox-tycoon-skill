@@ -14,7 +14,8 @@ to come back the next day**, and **earn fairly** from skins and power-ups.
 | `references/architecture.md` | Rojo layout, boot pattern, server-authoritative purchases, plots + co-op, conveyors |
 | `references/saves.md` | ProfileStore template, migration, receipts-safe saving |
 | `references/economy.md` + `sim.luau` | cost/income/rebirth/offline formulas and a runnable run-1 simulator |
-| `references/feel.md` | juice numbers, next-goal UI, surprise rewards, active play, lighting/VFX |
+| `references/feel.md` | juice numbers, next-goal UI, surprise rewards, active play, lighting/VFX, realistic look |
+| `references/luau.md` | strict types, deprecated APIs, remote checks, hot paths, module shape |
 | `references/retention.md` | return hooks (offline, streaks, overnight timers), rebirth, collections, social, discovery |
 | `references/monetisation.md` | skins, power-ups, prices, idempotent receipts, game passes, offer placement, policy |
 | `roblox-tycoon/team.txt` | the 18 agents to install from agency-agents |
@@ -82,8 +83,8 @@ MIT
 
 ## Tests
 
-- `evals/`: 6 cases (receipts, remote security, first-minutes economy, fair monetisation, low D1,
-  rebirth), each run with and without the skill: `claude plugin eval . --no-publish`.
+- `evals/`: 8 cases (receipts, remote security, first-minutes economy, fair monetisation, low D1,
+  rebirth, strict Luau, realistic look), each run with and without the skill: `claude plugin eval . --no-publish`.
 
   Last run (2026-12-08, 2 runs per case, clean clone):
 

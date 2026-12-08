@@ -4,8 +4,8 @@
 
 ### 4.1 Unified lighting (one rig module, applied at boot)
 ```lua
--- Set Technology (Future) / LightingStyle (Realistic) in Studio Properties, not here:
--- a game script cannot write them, and the throw would stop every line below.
+-- Lighting.Technology is deprecated. In Studio Properties set LightingStyle (Realistic for a
+-- natural look, Soft for stylized) and PrioritizeLightingQuality (on for PC-first games).
 local Lighting = game:GetService("Lighting")
 Lighting.Brightness = 2.5
 Lighting.ClockTime = 14.5
@@ -71,6 +71,25 @@ end
 ```
 Budgets: < 1500 draw-relevant parts visible per plot, < 20 active emitters near the player,
 StreamingEnabled on, tap targets ≥ 44 px, no hover-only UI.
+
+### 4.8 Realistic look that stays readable
+Realism in a tycoon means believable light and materials, not dark or grey. The player must
+still read prices and machines at a glance.
+1. **Light:** `LightingStyle` Realistic, ClockTime 14–16 (warm afternoon), `ShadowSoftness`
+   0.2–0.4, `EnvironmentDiffuseScale`/`EnvironmentSpecularScale` 0.5–1 so PBR picks up the sky.
+2. **Sky and air:** a `Sky` with a matching skybox, `Atmosphere` Density 0.2–0.35 and Haze 0.5–2
+   for depth. Too much haze washes out the plot.
+3. **Materials:** every big surface gets a `MaterialVariant` (floors, walls, roads) and hero props
+   get `SurfaceAppearance` (colour, normal, roughness, metalness). No plain SmoothPlastic on large
+   areas. Add wear: dirt decals at the base of machines, scuffs on floors.
+4. **Scale:** doors about 7 studs, railings about 3.5, consistent part sizes. Wrong scale breaks
+   realism faster than missing textures.
+5. **Light sources:** machines and lamps get `PointLight`/`SurfaceLight` with `Shadows` only on a
+   few hero lights; keep the rest shadowless.
+6. **Post:** subtle `ColorCorrection` (Saturation ≤ 0.15, Contrast ≤ 0.1) and `Bloom` with a high
+   Threshold. No `DepthOfField` on gameplay cameras.
+7. **Phones first:** `StreamingEnabled` on, `RenderFidelity` Automatic on meshes, fewer shadowed
+   lights, and the §4.7 mobile gate. Check 60 fps on a mid phone before adding detail.
 
 ---
 

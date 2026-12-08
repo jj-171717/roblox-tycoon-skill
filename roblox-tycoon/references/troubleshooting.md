@@ -15,7 +15,7 @@
 | Plot items invisible after reveal | Weak-keyed caches / tweening a destroyed instance | Strong refs; tween goals by name, re-resolve |
 | Rojo changes don't show | Serve not connected / missing project node | Check `rojo serve` + plugin; add node to project.json |
 | Mobile fps low | Emitters, shadows, part count | §4.7 gates; disable CastShadow on small parts |
-| Lighting looks flat | Technology not Future / no Atmosphere | Set Technology in Studio Properties; §4.1–4.3 rig at boot |
+| Lighting looks flat | LightingStyle not Realistic / no Atmosphere | Set LightingStyle in Studio Properties; feel.md §4.1–4.8.3 rig at boot |
 | Remote handler errors | Untyped args | `type()` check first line |
 | Players quit at minute X | Long wait or no goal | Run sim; add reveal or cut price at X |
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 — 2026-12-08
+- New `references/luau.md`: strict types, deprecated APIs and replacements, remote checks, hot
+  paths, module shape. API facts checked against the Roblox docs.
+- `feel.md` §4.8: realistic look that stays readable. `Lighting.Technology` replaced by
+  `LightingStyle` (it is deprecated).
+- References cross-link each other; snippets have no function over 15 lines.
+- Firmer rule: no paid random items, no rotating or "today only" paid offers.
+- Two new evals: luau-strict, realistic-look.
+
 ## 1.0.0 — 2026-12-08
 - Installable as a Claude Code plugin (`plugin.json`, marketplace).
 - Eval suite: 6 cases scored with and without the skill.

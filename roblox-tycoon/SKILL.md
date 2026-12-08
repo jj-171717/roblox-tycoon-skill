@@ -61,6 +61,8 @@ Most tycoon players are under 13. Build hooks that respect them:
 | Saves, migration, auto-save | `references/saves.md` (§5) |
 | Economy formulas, payback targets, rebirth math | `references/economy.md` (§3) + `references/sim.luau` |
 | Game feel, next-goal UI, surprise rewards, active play, visual polish | `references/feel.md` (§4, §C) |
+| Realistic look that stays readable (light, sky, materials, scale, phones) | `references/feel.md` (§4.8) |
+| Writing any Luau: strict types, deprecated APIs, remotes, hot paths, module shape | `references/luau.md` |
 | Return hooks, rebirth, collections, social, discovery, LiveOps, metrics | `references/retention.md` (§11) |
 | Skins, power-ups, receipts, game passes, placement, policy | `references/monetisation.md` (§8) |
 | Agent team, lanes, prompts, creative judgment, solo flow, ECC | `references/team.md` (§10, §12–§16) |
